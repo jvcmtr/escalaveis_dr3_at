@@ -12,7 +12,7 @@ import lombok.RequiredArgsConstructor;
 import reactor.core.publisher.Mono;
 
 @RestController
-@RequestMapping("/consumer/issues")
+@RequestMapping("/api/consumer/issues")
 @RequiredArgsConstructor
 public class IssueAdminController {
     

@@ -16,7 +16,7 @@ import edu.infnet.issue_service.services.IssueService;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/issues")
+@RequestMapping("/api/issue/issues")
 @RequiredArgsConstructor
 public class IssueController {
 

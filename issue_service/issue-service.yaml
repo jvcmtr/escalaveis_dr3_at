@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: issue-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: issue-service
+  template:
+    metadata:
+      labels:
+        app: issue-service
+    spec:
+      containers:
+        - name: issue-service
+          image: joaoramos15285/escalaveis_dr3_at_issue-service:1.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: mysql-config
+                  key: mysql-user
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                configMapKeyRef:
+                  name: mysql-config
+                  key: mysql-password
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: issue-service
+spec:
+  type: ClusterIP
+  selector:
+    app: issue-service
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

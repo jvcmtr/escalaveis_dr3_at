@@ -10,7 +10,7 @@ spring:
         - id: issue-service
           uri: http://issue-service:8080
           predicates:
-            - Path=/api/issues/**
+            - Path=/api/issue/**
         - id: consumer-service
           uri: http://consumer-service:8081
           predicates:
