@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mysql-config
+data:
+  mysql-database: issuesdb
+  mysql-user: joao_ramos_user
+  mysql-password: pass_12345678
